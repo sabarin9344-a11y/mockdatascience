@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ML, DL and NLP Prediction Tasks</title>
+<style>
+:root{color-scheme:light;--bg:#eef2f7;--card:#fff;--ink:#14213d;--line:#c5cfe0;--acc:#2447b3;--ok:#137a48;--bad:#b4232f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1626;--card:#182136;--ink:#e7ecf7;--line:#34425f;--acc:#8ca8ff;--ok:#62d69a;--bad:#ff8b93}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{padding:14px;max-width:1200px;margin:auto}
+section,aside{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+header{position:sticky;top:0;background:var(--card);border-bottom:3px solid var(--acc);padding:8px 16px;display:flex;justify-content:space-between;font-weight:700;font-size:22px}
+#exam{display:grid;grid-template-columns:1fr 240px;gap:12px;align-items:start}
+textarea,pre{box-sizing:border-box;width:100%;font:14px/1.5 Consolas,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px;white-space:pre-wrap}
+textarea{height:45vh;white-space:pre}
+button{font:700 15px system-ui;padding:9px 16px;border:2px solid var(--acc);background:var(--acc);color:var(--card);border-radius:6px;cursor:pointer;margin:2px}
+button:disabled{opacity:.4}
+#nav button{width:40px;background:none;color:var(--ink);border-color:var(--line)}
+#nav button.on{background:var(--ok);color:var(--card)}#nav button.skip{background:var(--bad);color:var(--card)}#nav button.cur{border-color:var(--acc);outline:2px solid var(--acc)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}[hidden]{display:none!important}
+@media(max-width:700px){#exam{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:3px 8px;text-align:left}th{position:sticky;top:0;background:var(--card)}
+#ans{box-sizing:border-box;width:100%;padding:10px;margin-bottom:8px;font:15px Consolas,monospace;background:var(--bg);color:var(--ink);border:2px solid var(--acc);border-radius:6px}
+textarea{height:50vh!important}
+</style></head><body>
+<header id="bar" hidden><span id="count"></span><span id="time">60:00</span></header>
+<main>
+<section id="start"><h1>ML, DL and NLP Prediction Tasks</h1>
+<p>9 prediction tasks on one CSV (3 ML, 3 DL, 3 NLP), 60 minutes, 1 mark each. Write the full program yourself and store the prediction in pred.</p>
+<p>You may open other tabs and search. Type your own code; pasting is disabled. Do not refresh.</p>
+<button id="go" disabled>Loading Python…</button></section>
+<div id="exam" hidden>
+<section style="grid-column:1/-1;margin:0"><b>students.csv (read it with pd.read_csv)</b><div id="data" style="max-height:32vh;overflow:auto"></div></section>
+<div><section><h2 id="title"></h2><p id="desc"></p>
+<p>Write your code. Run shows your predicted answer.</p><input id="ans" hidden><textarea id="code" spellcheck="false" aria-label="Your Python code"></textarea>
+<button id="prev">Previous</button><button id="run">Run code</button><button id="next">Save &amp; Next</button>
+<pre id="out">Output appears here.</pre></section></div>
+<aside><div id="nav"></div><p>Green: attempted. Red: skipped.</p><button id="sub">Submit exam</button></aside>
+</div>
+<div id="result" hidden></div>
+</main>
+<script>
+const CSV="hours,attendance,score,passed,review\n2,60,35,0,The class was boring and hard\n8,92,81,1,Great course and clear teaching\n5,75,58,1,The examples are good\n1,50,28,0,Bad audio and boring slides\n9,95,90,1,Good course good teacher\n4,,45,0,The topic is hard\n7,88,74,1,Clear notes and good labs\n3,65,40,0,Pace was bad\n6,80,66,1,Good course overall\n10,98,95,1,Great labs and great mentor\n2,55,32,0,Hard and boring\n7,85,70,1,The teacher is clear\n4,70,52,1,A good start\n3,,38,0,Course was bad\n8,90,84,1,Clear and great content\n5,78,49,0,The test was hard";
+const Q=[["Train LogisticRegression() on hours. Predict passed for 4.5 and 8.5 hours.", "import pandas as pd\nfrom sklearn.linear_model import LogisticRegression\n\ndf = pd.read_csv('students.csv')\nX = df[['hours']]\ny = df['passed']\n\nmodel = LogisticRegression()\nmodel.fit(X.values, y)\n\npred = model.predict([[4.5], [8.5]]).tolist()\nprint(pred)"], ["Train LinearRegression() on hours. Predict the score for 6 and 11 hours.", "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndf = pd.read_csv('students.csv')\nX = df[['hours']]\ny = df['score']\n\nmodel = LinearRegression()\nmodel.fit(X.values, y)\n\npred = model.predict([[6], [11]]).tolist()\nprint(pred)"], ["Train DecisionTreeClassifier(random_state=0) on hours and score. Predict passed for [6, 70] and [3, 35].", "import pandas as pd\nfrom sklearn.tree import DecisionTreeClassifier\n\ndf = pd.read_csv('students.csv')\nX = df[['hours', 'score']]\ny = df['passed']\n\nmodel = DecisionTreeClassifier(random_state=0)\nmodel.fit(X.values, y)\n\npred = model.predict([[6, 70], [3, 35]]).tolist()\nprint(pred)"], ["Train a neural network, MLPClassifier(hidden_layer_sizes=(4,),solver='lbfgs',random_state=0), on hours. Predict passed for 2 and 9 hours.", "import pandas as pd\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv('students.csv')\nX = df[['hours']]\ny = df['passed']\n\nmodel = MLPClassifier(hidden_layer_sizes=(4,), solver='lbfgs', random_state=0)\nmodel.fit(X.values, y)\n\npred = model.predict([[2], [9]]).tolist()\nprint(pred)"], ["Train MLPClassifier(hidden_layer_sizes=(4,),solver='lbfgs',random_state=0) on hours and score. Predict passed for [8, 85] and [2, 30].", "import pandas as pd\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv('students.csv')\nX = df[['hours', 'score']]\ny = df['passed']\n\nmodel = MLPClassifier(hidden_layer_sizes=(4,), solver='lbfgs', random_state=0)\nmodel.fit(X.values, y)\n\npred = model.predict([[8, 85], [2, 30]]).tolist()\nprint(pred)"], ["Train MLPClassifier(hidden_layer_sizes=(4,),solver='lbfgs',random_state=0) on hours. Predict passed for every row.", "import pandas as pd\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv('students.csv')\nX = df[['hours']]\ny = df['passed']\n\nmodel = MLPClassifier(hidden_layer_sizes=(4,), solver='lbfgs', random_state=0)\nmodel.fit(X.values, y)\n\npred = model.predict(X.values).tolist()\nprint(pred)"], ["Use CountVectorizer() and MultinomialNB() on review. Predict passed for 'great course' and 'boring and hard'.", "import pandas as pd\nfrom sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\n\ndf = pd.read_csv('students.csv')\ny = df['passed']\n\nvectorizer = CountVectorizer()\nX = vectorizer.fit_transform(df['review'])\n\nmodel = MultinomialNB()\nmodel.fit(X, y)\n\nnew_X = vectorizer.transform(['great course', 'boring and hard'])\npred = model.predict(new_X).tolist()\nprint(pred)"], ["Use TfidfVectorizer() and LogisticRegression() on review. Predict passed for 'clear and good' and 'bad pace'.", "import pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\n\ndf = pd.read_csv('students.csv')\ny = df['passed']\n\nvectorizer = TfidfVectorizer()\nX = vectorizer.fit_transform(df['review'])\n\nmodel = LogisticRegression()\nmodel.fit(X, y)\n\nnew_X = vectorizer.transform(['clear and good', 'bad pace'])\npred = model.predict(new_X).tolist()\nprint(pred)"], ["Use CountVectorizer() and MultinomialNB() on review. Predict passed for every review in df.", "import pandas as pd\nfrom sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\n\ndf = pd.read_csv('students.csv')\ny = df['passed']\n\nvectorizer = CountVectorizer()\nX = vectorizer.fit_transform(df['review'])\n\nmodel = MultinomialNB()\nmodel.fit(X, y)\n\nnew_X = vectorizer.transform(df['review'])\npred = model.predict(new_X).tolist()\nprint(pred)"]].map((q,i)=>{const topic=["ML","DL","NLP"][i/3|0];return [topic+" question "+(i%3+1),q[0]+" Write the full program: read students.csv, train, predict, store the result in pred and print it.","# Write your full code here\n",[q[1]],q[1],topic]});
+const WORKER=String.raw`
+const B="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";importScripts(B+"pyodide.js");
+const H=[
+"import io,contextlib,json,traceback,re",
+"from collections import Counter",
+"from sklearn.linear_model import LogisticRegression, LinearRegression",
+"from sklearn.tree import DecisionTreeClassifier",
+"from sklearn.neighbors import KNeighborsClassifier",
+"from sklearn.neural_network import MLPClassifier, MLPRegressor",
+"from sklearn.naive_bayes import MultinomialNB",
+"from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer",
+"import numpy as np, pandas as pd",
+"def same(a,b):",
+"    a=a.tolist() if hasattr(a,'tolist') else a",
+"    try:",
+"        x,y=np.asarray(a,float),np.asarray(b,float)",
+"        return x.shape==y.shape and bool(np.allclose(x,y,atol=0.01))",
+"    except Exception: return a==b",
+"def _run():",
+"    open('students.csv','w').write(CSV)",
+"    g={}; out=io.StringIO(); res=[]; err=''",
+"    try:",
+"        ref={}",
+"        with contextlib.redirect_stdout(io.StringIO()): exec(json.loads(TESTS)[0],ref)",
+"        with contextlib.redirect_stdout(out): exec(SRC,g)",
+"        if 'pred' not in g: err='Store your prediction in a variable named pred.'",
+"        elif '.fit(' not in SRC or '.predict(' not in SRC: err='Train with model.fit and use model.predict.'",
+"        else: res=[bool(same(g['pred'],ref['pred']))]",
+"    except BaseException: err=traceback.format_exc(limit=2)",
+"    return json.dumps({'p':sum(res),'out':out.getvalue()[:2000],'err':err})",
+"_run()"].join(String.fromCharCode(10));
+const ready=loadPyodide({indexURL:B}).then(async p=>{await p.loadPackage(["numpy","pandas","scikit-learn"]);return p});
+ready.then(()=>postMessage({ready:1}),()=>postMessage({fail:1}));
+onmessage=async e=>{const p=await ready;p.globals.set("CSV",e.data.csv);p.globals.set("SRC",e.data.code);p.globals.set("TESTS",JSON.stringify(e.data.tests));postMessage(JSON.parse(p.runPython(H)))};`;
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+let w,ready,queue=Promise.resolve(),cur=0,end,tick,live=false;
+const codes=Q.map(q=>q[2]),seen=new Set(),typed=Q.map(()=>"");
+const check=(i,v,code,tests)=>exec(`import ast\ntry: V=ast.literal_eval(${JSON.stringify(v)})\nexcept Exception: V=${JSON.stringify(v)}\ndef solve(df): return V`,[tests[0]]);
+function boot(){
+ w=new Worker(URL.createObjectURL(new Blob([WORKER],{type:"text/javascript"})));
+ ready=new Promise((ok,no)=>{w.onmessage=e=>e.data.ready?ok():no();w.onerror=no});
+}
+// one run at a time; a run over 10 seconds is stopped
+function exec(code,tests){
+ return queue=queue.then(async()=>{await ready;return new Promise(res=>{
+  const t=setTimeout(()=>{w.terminate();boot();res({p:0,out:"",err:"Time limit exceeded (10 seconds)."})},10000);
+  w.onmessage=e=>{clearTimeout(t);res(e.data)};w.postMessage({code,tests,csv:CSV});});});
+}
+$("data").innerHTML="<table>"+CSV.split("\n").map((l,i)=>"<tr>"+l.split(",").map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join("")+"</tr>").join("")+"</table>";boot();ready.then(()=>{$("go").disabled=false;$("go").textContent="Start exam"},()=>$("go").textContent="Python did not load. Check internet and reopen.");
+const coded=i=>codes[i].trim()!==Q[i][2].trim(),tried=i=>coded(i)||!!typed[i].trim();
+function paint(){[...$("nav").children].forEach((b,i)=>b.className=(tried(i)?"on":seen.has(i)&&i!==cur?"skip":"")+(i===cur?" cur":""))}
+function show(i){
+ cur=i;seen.add(i);$("title").textContent=`${i+1}. ${Q[i][0]}`;$("desc").textContent=Q[i][1];$("code").value=codes[i];$("ans").value=typed[i];
+ $("out").textContent="Output appears here.";$("count").textContent=`Question ${i+1} of ${Q.length}`;$("prev").disabled=!i;paint();
+}
+$("go").onclick=()=>{
+ Q.forEach((q,i)=>{const b=document.createElement("button");b.textContent=i+1;b.onclick=()=>show(i);$("nav").append(b)});
+ $("start").hidden=true;$("exam").hidden=$("bar").hidden=false;live=true;end=Date.now()+36e5;tick=setInterval(clock,500);clock();show(0);
+
+};
+function clock(){const s=Math.max(0,Math.ceil((end-Date.now())/1000));$("time").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");$("time").className=s<=300?"bad":"";if(!s)finish("Time is over.")}
+const box=$("code");
+box.oninput=()=>{codes[cur]=box.value;paint()};
+$("ans").oninput=()=>{typed[cur]=$("ans").value;paint()};
+$("ans").onpaste=$("ans").ondrop=box.onpaste=box.ondrop=e=>e.preventDefault();
+box.onkeydown=e=>{if(e.key==="Tab"&&!e.shiftKey){e.preventDefault();box.setRangeText("    ",box.selectionStart,box.selectionEnd,"end");box.oninput()}};
+$("prev").onclick=()=>show(cur-1);
+$("next").onclick=()=>show(Math.min(cur+1,Q.length-1));
+$("run").onclick=async()=>{
+ const i=cur;if(!coded(i)){$("out").textContent="Write code to run. A typed answer is checked after submit.";return}$("run").disabled=true;$("out").textContent="Running…";
+ const r=await exec(codes[i],[Q[i][3][0]]);$("run").disabled=false;
+ if(i===cur)$("out").textContent=(r.p?"Correct.":"Not correct yet.")+"\n"+r.out+r.err;
+};
+let armed=false;
+$("sub").onclick=()=>{if(armed)return finish("Submitted by you.");armed=true;$("sub").textContent="Press again to submit";setTimeout(()=>{armed=false;$("sub").textContent="Submit exam"},5000)};
+addEventListener("beforeunload",e=>{if(live){e.preventDefault();e.returnValue=""}});
+async function finish(why){
+ if(!live)return;live=false;clearInterval(tick);$("exam").hidden=$("bar").hidden=true;
+ const R=$("result");R.hidden=false;R.innerHTML="<section>Checking your code. Please wait.</section>";
+ let score=0,html="";const got={ML:0,DL:0,NLP:0};
+ for(let i=0;i<Q.length;i++){
+  const [title,desc,start,tests,answer,topic]=Q[i];
+  const v=typed[i].trim(),r=coded(i)?await exec(codes[i],tests):null,t=v?await check(i,v,"",tests):null;
+  const p=r?r.p:0,m=p===1?1:0;score+=m;got[topic]+=m;
+  html+=`<section><h3>${i+1}. ${title}: <span class="${p===1?"ok":"bad"}">${!tried(i)?"Skipped":p===1?"Right":p?"Partly right":"Wrong"}</span> (${m}/1)</h3><p>${desc}</p>${v?`<p>Your answer: <b>${esc(v)}</b></p>`:""}${r?`<p>Your code</p><pre>${esc(codes[i])}</pre>${r.err?`<pre class="bad">${esc(r.err)}</pre>`:""}`:""}${r?`<p>Your final answer</p><pre>${esc(r.out)}</pre>`:""}<p>Correct code</p><pre>${esc(answer)}</pre></section>`;
+ }
+ const advice=(n,t)=>`<p>${n}: ${got[n]}/3, ${got[n]>=3?"<b class=ok>strong</b>":got[n]>=2?"<b>average</b>. Practise more: "+t:"<b class=bad>weak</b>. Learn the theory, then code: "+t}</p>`;
+ R.innerHTML=`<section><h1>${score} / 9</h1><p>${why}</p>${advice("ML","model.fit and model.predict.")}${advice("DL","MLPClassifier inputs and predict.")}${advice("NLP","text vectorizers and transform.")}</section>`+html;
+ scrollTo(0,0);
+}
+</script></body></html>

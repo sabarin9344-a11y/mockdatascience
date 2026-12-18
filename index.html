@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI/ML Interview Exam</title>
+<style>
+:root{color-scheme:light;--bg:#eef2f7;--card:#fff;--ink:#14213d;--line:#c5cfe0;--acc:#2447b3;--ok:#137a48;--bad:#b4232f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1626;--card:#182136;--ink:#e7ecf7;--line:#34425f;--acc:#8ca8ff;--ok:#62d69a;--bad:#ff8b93}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,serif}
+main{max-width:760px;margin:auto;padding:16px}
+section,fieldset{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin:0 0 14px}
+header{position:sticky;top:0;background:var(--card);border-bottom:3px solid var(--acc);padding:10px 16px;display:flex;justify-content:space-between;font:700 18px system-ui}
+h1,h2,h3{font-family:system-ui,sans-serif;line-height:1.25}
+label{display:block;padding:8px;border-radius:4px;cursor:pointer}
+label:hover{outline:1px solid var(--acc)}
+legend{font-weight:700;float:left;width:100%;margin-bottom:8px}legend+*{clear:both}
+button{font:700 16px system-ui;padding:11px 22px;border:2px solid var(--acc);background:var(--acc);color:var(--card);border-radius:4px;cursor:pointer}
+progress{width:100%;accent-color:var(--acc)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}[hidden]{display:none!important}
+body{font-family:system-ui,sans-serif}
+header{display:block;box-shadow:0 4px 12px #0002}
+.row{display:flex;justify-content:space-between;align-items:center}
+#time{font-size:28px;font-variant-numeric:tabular-nums;padding:2px 14px;border-radius:30px;background:var(--acc);color:var(--card)}
+#time.warn{background:#a86200;color:#fff}#time.low{background:var(--bad)}
+#left{height:6px;background:var(--acc);margin:8px 0}
+#nav{display:flex;flex-wrap:wrap;gap:4px;max-height:66px;overflow:auto}
+#nav button{width:30px;height:28px;padding:0;font-size:12px;background:none;color:var(--ink);border:1px solid var(--line)}
+#nav button.on{background:var(--ok);color:var(--card)}
+fieldset{scroll-margin-top:150px;border-radius:12px}
+label{border:1px solid var(--line);margin:6px 0;border-radius:8px}
+label:has(:checked){border-color:var(--acc);box-shadow:inset 4px 0 var(--acc)}
+#start{border-top:8px solid var(--acc);border-radius:14px;margin-top:24px}
+.exam main{max-width:none}
+#exam{display:grid;grid-template-columns:1fr 270px;gap:14px;align-items:start}
+.paper fieldset{min-height:55vh;margin:0}
+.foot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}#next{margin-left:auto}
+button.alt{background:var(--card);color:var(--acc)}button:disabled{opacity:.4}
+aside{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+#nav{max-height:none;gap:6px;margin-bottom:12px}
+#nav button{width:40px;height:36px;border-radius:6px}
+#nav button.skip{background:var(--bad);color:var(--card)}
+#nav button.rev{background:#7443b8;color:#fff;border-radius:50%}
+#nav button.cur{outline:3px solid var(--acc);outline-offset:1px}
+.key{font-size:13px}.key i{display:inline-block;width:12px;height:12px;border:1px solid var(--line);margin:0 3px 0 8px}
+@media(max-width:700px){#exam{grid-template-columns:1fr}}
+</style></head><body>
+<header hidden id="bar"><div class="row"><b id="count"></b><span id="time">60:00</span></div><div id="left"></div></header>
+<main>
+<section id="start">
+<h1>AI/ML Interview Exam</h1>
+<p>50 multiple-choice questions, 60 minutes, 1 mark each, no negative marking. Topics: supervised and unsupervised learning, ANN, CNN, RNN, NLP and LLMs.</p>
+<p class="bad"><b>Rule:</b> opening a new tab, switching windows or minimising ends the exam immediately. Your answers so far are submitted. Do not refresh the page.</p>
+<p><input id="name" placeholder="Your name" style="font:inherit;padding:8px"></p>
+<button id="go">Start exam</button>
+</section>
+<div id="exam" hidden>
+<div class="paper"><div id="quiz" hidden></div>
+<div class="foot"><button id="prev">Previous</button><button id="mark" class="alt">Mark for review &amp; Next</button><button id="clear" class="alt">Clear response</button><button id="next">Save &amp; Next</button></div></div>
+<aside><p class="key"><i style="background:var(--ok)"></i>Answered <i style="background:var(--bad)"></i>Skipped <i style="background:#7443b8"></i>Review <i></i>Not visited</p>
+<div id="nav"></div><div id="end" hidden><p id="warn" class="bad"></p><button id="sub">Submit exam</button></div></aside>
+</div>
+<div id="result" hidden></div>
+</main>
+<script>
+// Each line: question|correct answer|wrong|wrong|wrong
+const T=[
+["Supervised learning","Revise regression, classification, bias–variance, regularisation and metrics.",`Which task is regression?|Predicting house price|Detecting spam|Grouping customers|Reducing dimensions
+Logistic regression is mainly used for|Classification|Clustering|Compression|Association rules
+High training accuracy but low test accuracy means|Overfitting|Underfitting|High bias|Perfect generalisation
+Supervised learning needs|Labelled data|No data|Only images|Only unlabelled data
+For rare disease detection, missing a case is costly. Prioritise|Recall|Accuracy|Specificity|Training speed
+Random Forest mainly reduces error through|Bagging to lower variance|Boosting to lower bias|A single deep tree|Gradient descent
+Which is a classification task?|Spam or not spam|Predicting temperature|Predicting salary|Predicting sales amount
+In a dataset, the value we want to predict is called the|Target (label)|Feature|Row number|Filter
+k-fold cross-validation is used to|Estimate generalisation reliably|Increase dataset labels|Remove outliers|Speed up training`],
+["Unsupervised learning","Practise k-means, hierarchical clustering, DBSCAN and PCA on real data.",`Which is unsupervised?|k-means|Linear regression|Decision tree classifier|Naive Bayes
+The elbow method helps choose|Number of clusters|Learning rate|Tree depth|Batch size
+PCA finds directions of|Maximum variance|Minimum variance|Maximum class accuracy|Equal labels
+Unsupervised learning works with|Unlabelled data|Labelled data only|No data|Answer keys
+Before k-means you should usually|Scale the features|Label the data|One-hot the output|Add noise
+A dendrogram is produced by|Hierarchical clustering|PCA|k-NN|Linear SVM
+In k-means, k means the number of|Clusters|Rows|Features|Epochs`],
+["ANN basics","Study activations, backpropagation, loss functions and optimisers.",`Why use activation functions?|To add non-linearity|To store data|To remove weights|To label inputs
+Backpropagation computes|Gradients of the loss|The dataset split|The number of layers|Input features
+Usual output activation for multi-class (one label)|Softmax|ReLU|Tanh|Linear
+The first layer of a neural network is the|Input layer|Output layer|Hidden layer|Loss layer
+Dropout is used to|Reduce overfitting|Increase input size|Compute loss|Normalise labels
+A learning rate that is too high may cause|Divergence or oscillation|Guaranteed convergence|No weight updates|Less memory use
+ANN stands for|Artificial Neural Network|Automatic Number Network|Applied Node Numbering|Artificial Natural Node`],
+["CNN","Learn convolution output size, pooling, and ResNet and transfer learning.",`CNNs are best known for|Image data|Sorting numbers|Database queries|Tabular joins
+Pooling layers mainly|Downsample feature maps|Add labels|Increase resolution|Compute the loss
+Weight sharing in CNNs|Reduces parameters|Increases parameters|Removes filters|Stops training
+32×32 input, 5×5 filter, stride 1, no padding gives|28×28|32×32|27×27|16×16
+A CNN filter is used to|Detect features such as edges|Store labels|Delete images|Sort pixels by name
+Transfer learning means|Reusing a pretrained model|Copying test labels|Moving data to GPU|Training from zero
+CNN stands for|Convolutional Neural Network|Central Neural Node|Computer Network Node|Clustered Neural Number`],
+["RNN and sequences","Compare RNN, LSTM and GRU; understand vanishing and exploding gradients.",`RNNs keep information using a|Hidden state|Pooling window|Decision node|Cluster centre
+LSTM was designed to handle|Long-term dependencies|Image resizing|Missing labels|PCA
+Which data suits an RNN best?|Sentences and time series|A single photo|Unordered customer records|A fixed lookup table
+RNN stands for|Recurrent Neural Network|Random Neural Node|Reduced Number Network|Regular Node Network
+Which LSTM gate discards old memory?|Forget gate|Input gate|Output gate|Pooling gate
+RNNs are hard to parallelise because|Each step depends on the previous|They have no weights|They use only CPUs|They need images`],
+["NLP","Revise tokenisation, TF-IDF, embeddings and evaluation metrics.",`Tokenisation means|Splitting text into units|Encrypting text|Translating text|Deleting stop words only
+TF-IDF gives high weight to words that are|Frequent in a document, rare overall|In every document|Never used|Always stop words
+Word embeddings represent words as|Dense vectors|Images|Single integers with meaning|Decision trees
+Named entity recognition finds|People, places, organisations|Pixel edges|Cluster count|Learning rates
+NLP stands for|Natural Language Processing|Neural Learning Program|Network Layer Protocol|Natural Logic Programming
+Lemmatisation converts words to|Dictionary base form|Random tokens|Vectors of zeros|Upper case`],
+["LLM","Study transformers, attention, RAG, fine-tuning, prompting and hallucination.",`Core mechanism of transformers|Self-attention|Convolution|Recurrence|k-means
+Positional encoding provides|Word order information|Labels|Dropout|Image depth
+BERT is mainly|A bidirectional encoder|A decoder-only generator|A CNN|A clustering method
+RAG improves answers by|Retrieving relevant documents|Retraining on each query|Removing the prompt|Raising temperature
+The text you give to an LLM is called a|Prompt|Pixel|Cluster|Gradient
+Lower temperature makes output|More deterministic|More random|Longer always|Multilingual
+Hallucination is|Fluent but false output|A GPU crash|Slow inference|Token limit error
+LLM stands for|Large Language Model|Long Learning Machine|Linear Logic Model|Low Level Memory`]];
+const $=i=>document.getElementById(i),shuffle=a=>{for(let i=a.length-1;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const Q=T.flatMap((t,k)=>t[2].split("\n").map(l=>{const [q,a,...w]=l.split("|");return{k,q,a,o:shuffle([a,...w])}}));
+let end,tick,live=false,cur=0,seen=new Set(),rev=new Set();
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const done=()=>document.querySelectorAll("#quiz input:checked").length;
+$("go").onclick=()=>{
+ $("quiz").innerHTML=Q.map((x,i)=>`<fieldset><legend>${i+1}. ${esc(x.q)}</legend><div>${x.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join("")}</div></fieldset>`).join("");
+ $("nav").innerHTML=Q.map((x,i)=>`<button aria-label="Question ${i+1}" onclick="show(${i})">${i+1}</button>`).join("");
+ $("start").hidden=true;$("exam").hidden=false;document.body.classList.add("exam");document.documentElement.requestFullscreen?.().catch(()=>{});$("quiz").hidden=$("end").hidden=$("bar").hidden=false;
+ end=Date.now()+36e5;live=true;tick=setInterval(clock,500);clock();show(0);
+};
+function clock(){const s=Math.max(0,Math.ceil((end-Date.now())/1000));$("time").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");$("left").style.width=s/36+"%";$("time").className=s<=120?"low":s<=600?"warn":"";if(!s)finish("Time is over.")}
+function count(){
+ [...$("nav").children].forEach((b,i)=>{const ans=!!document.querySelector(`input[name=q${i}]:checked`);b.className=(rev.has(i)?"rev":ans?"on":seen.has(i)&&i!==cur?"skip":"")+(i===cur?" cur":"")});
+ $("count").textContent=`${T[Q[cur].k][0]}: Question ${cur+1} of ${Q.length} (answered ${done()})`;
+}
+function show(i){cur=i;seen.add(i);document.querySelectorAll("#quiz fieldset").forEach((f,j)=>f.hidden=j!==i);$("prev").disabled=!i;count();scrollTo(0,0)}
+const step=()=>show(Math.min(cur+1,Q.length-1));
+$("prev").onclick=()=>show(cur-1);
+$("next").onclick=()=>{rev.delete(cur);step()};
+$("mark").onclick=()=>{rev.add(cur);step()};
+$("clear").onclick=()=>{document.querySelectorAll(`input[name=q${cur}]`).forEach(r=>r.checked=false);count()};
+$("quiz").onchange=count;
+let armed=false;
+$("sub").onclick=()=>{
+ if(armed)return finish("Submitted by you.");
+ armed=true;$("sub").textContent="Confirm submit";$("warn").textContent=`${Q.length-done()} unanswered. Press again to submit.`;
+ setTimeout(()=>{armed=false;$("sub").textContent="Submit exam";$("warn").textContent=""},5000);
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)finish("Exam closed: you left the exam tab.")});
+addEventListener("blur",()=>setTimeout(()=>{if(!document.hasFocus())finish("Exam closed: you switched window.")},300));
+addEventListener("beforeunload",e=>{if(live){e.preventDefault();e.returnValue=""}});
+function finish(why){
+ if(!live)return;live=false;clearInterval(tick);
+ const used=Math.min(3600,Math.round((Date.now()-end+36e5)/1000)),n=done(),mmss=t=>`${t/60|0} min ${t%60} sec`;
+ const got=T.map(()=>0),tot=T.map(()=>0);let score=0,review="";
+ Q.forEach((x,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`),y=c?x.o[c.value]:null;tot[x.k]++;
+  const ok=y===x.a;if(ok){got[x.k]++;score++}
+  review+=`<p><b>${i+1}. ${esc(x.q)}</b><br><b class="${ok?"ok":"bad"}">${ok?"✔ Right":y?"✘ Wrong":"Skipped"}</b>${y&&!ok?`<br><span class="bad">Your answer: ${esc(y)}</span>`:""}<br><span class="ok">Correct answer: ${esc(x.a)}</span></p>`});
+ const p=Math.round(score*100/Q.length),pc=got.map((g,k)=>Math.round(g*100/tot[k]));
+ const overall=p>=80?"Interview ready. Now practise explaining answers aloud and build one end-to-end project.":p>=60?"Good base. Revise your weak topics, then take mock interviews.":p>=40?"Prepare theory again, topic by topic, and code small examples for each.":"Start with basics: ML theory first, then deep learning, then LLMs. Retake after 2–3 weeks.";
+ const weak=pc.map((v,k)=>[v,k]).filter(v=>v[0]<60).sort((a,b)=>a[0]-b[0]);
+ $("exam").hidden=$("bar").hidden=true;document.body.classList.remove("exam");if(document.fullscreenElement)document.exitFullscreen();$("quiz").innerHTML="";
+ $("result").hidden=false;
+ $("result").innerHTML=`<section><h1>${score} / ${Q.length} (${p}%)</h1><p>${esc($("name").value||"Student")}, ${p>=60?"<b class=ok>Pass</b>":"<b class=bad>Needs more preparation</b>"}. ${why}</p><p><b class="ok">Right: ${score}</b> · <b class="bad">Wrong: ${n-score}</b> · <b>Skipped: ${Q.length-n}</b></p><p>Time taken: <b>${mmss(used)}</b> of 60 min. Average per answered question: <b>${n?Math.round(used/n)+" sec":"none answered"}</b>.</p></section>
+<section><h2>Topic analysis</h2>${T.map((t,k)=>`<p>${t[0]}: ${got[k]}/${tot[k]}, <b class="${pc[k]<60?"bad":"ok"}">${pc[k]>=80?"strong":pc[k]>=60?"average":"weak"}</b><progress max="100" value="${pc[k]}"></progress></p>`).join("")}</section>
+<section><h2>Advice</h2><p>${overall}</p>${weak.length?"<h3>Prepare these first</h3><ol>"+weak.map(w=>`<li><b>${T[w[1]][0]}:</b> ${T[w[1]][1]}</li>`).join("")+"</ol>":"<p>No weak topics.</p>"}</section>
+<section><h2>All questions and answers</h2>${review}</section>`;
+ scrollTo(0,0);
+}
+</script></body></html>
